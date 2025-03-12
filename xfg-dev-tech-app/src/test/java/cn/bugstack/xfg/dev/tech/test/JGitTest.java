@@ -39,6 +39,7 @@ public class JGitTest {
 
     @Test
     public void test() throws Exception {
+        // 这部分替换为你的
         String repoURL = "https://gitcode.com/CreativeAlliance/group-buy-market-liergou";
         String username = "Yao__Shun__Yu";
         String password = "DqUc-jjKcNpgKaw8nmReNazm";
