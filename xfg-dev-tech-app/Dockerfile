@@ -1,8 +1,8 @@
 # 基础镜像
-FROM openjdk:17-jdk-slim
+FROM eclipse-temurin:17-jdk-jammy
 
 # 作者
-MAINTAINER xiaofuge
+MAINTAINER geoff6614
 
 # 配置
 ENV PARAMS=""

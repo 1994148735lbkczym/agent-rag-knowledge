@@ -2,50 +2,53 @@ server:
   port: 8090
 
 spring:
+  mvc:
+    async:
+      request-timeout: 300000
   datasource:
     driver-class-name: org.postgresql.Driver
     username: postgres
     password: postgres
-    url: jdbc:postgresql://192.168.1.109:15432/ai-rag-knowledge
+    url: jdbc:postgresql://42.193.114.137:15432/ai-rag-knowledge
     type: com.zaxxer.hikari.HikariDataSource
-    # hikari连接池配置
+    # hikari杩炴帴姹犻厤缃?
     hikari:
-      #连接池名
+      #杩炴帴姹犲悕
       pool-name: HikariCP
-      #最小空闲连接数
+      #鏈€灏忕┖闂茶繛鎺ユ暟
       minimum-idle: 5
-      # 空闲连接存活最大时间，默认10分钟
+      # 绌洪棽杩炴帴瀛樻椿鏈€澶ф椂闂达紝榛樿10鍒嗛挓
       idle-timeout: 600000
-      # 连接池最大连接数，默认是10
+      # 杩炴帴姹犳渶澶ц繛鎺ユ暟锛岄粯璁ゆ槸10
       maximum-pool-size: 10
-      # 此属性控制从池返回的连接的默认自动提交行为,默认值：true
+      # 姝ゅ睘鎬ф帶鍒朵粠姹犺繑鍥炵殑杩炴帴鐨勯粯璁よ嚜鍔ㄦ彁浜よ涓?榛樿鍊硷細true
       auto-commit: true
-      # 此属性控制池中连接的最长生命周期，值0表示无限生命周期，默认30分钟
+      # 姝ゅ睘鎬ф帶鍒舵睜涓繛鎺ョ殑鏈€闀跨敓鍛藉懆鏈燂紝鍊?琛ㄧず鏃犻檺鐢熷懡鍛ㄦ湡锛岄粯璁?0鍒嗛挓
       max-lifetime: 1800000
-      # 数据库连接超时时间,默认30秒
+      # 鏁版嵁搴撹繛鎺ヨ秴鏃舵椂闂?榛樿30绉?
       connection-timeout: 30000
-      # 连接测试query
+      # 杩炴帴娴嬭瘯query
       connection-test-query: SELECT 1
   ai:
     ollama:
-      base-url: http://192.168.1.109:11434
+      base-url: http://42.193.114.137:11434
       embedding:
         options:
           num-batch: 512
         model: nomic-embed-text
     openai:
-      base-url: https://pro-share-aws-api.zcyai.com/
-      api-key: sk-eEyfxptPgbfXd3Z164260740E0494161Bd8**找小傅哥申请
+      base-url: https://apis.itedus.cn
+      api-key: sk-HVyW0x1wR7gmVrq7A4E6418eFcE34c09Bc8eEcB15a51904b
       embedding-model: text-embedding-ada-002
     rag:
-      embed: nomic-embed-text #nomic-embed-text、text-embedding-ada-002
+      embed: text-embedding-ada-002 #nomic-embed-text銆乼ext-embedding-ada-002
 
 
 # Redis
 redis:
   sdk:
     config:
-      host: 192.168.1.109
+      host: 42.193.114.137
       port: 16379
       pool-size: 10
       min-idle-size: 5

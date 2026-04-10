@@ -1,4 +1,4 @@
-curl http://117.72.115.188:11434/api/generate \
+curl http://42.193.114.137:11434/api/generate \
   -H "Content-Type: application/json" \
   -d '{
         "model": "deepseek-r1:1.5b",
